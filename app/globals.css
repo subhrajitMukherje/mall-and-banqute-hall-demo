@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 89%; /* platinum silver #E5E4E2 */
+    --foreground: 25 35% 15%; /* deep mocha */
+    --card: 0 0% 98%;
+    --card-foreground: 25 35% 15%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 25 35% 15%;
+    --primary: 25 28% 33%; /* mocha brown #6F4E37 */
+    --primary-foreground: 40 43% 94%; /* pale lavender #E6E0F0 */
+    --secondary: 262 33% 91%; /* pale lavender #E6E0F0 */
+    --secondary-foreground: 25 35% 18%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 25 12% 38%;
+    --accent: 262 33% 91%;
+    --accent-foreground: 25 35% 18%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 145 45% 33%;
+    --success-foreground: 0 0% 100%;
+    --border: 28 15% 78%;
+    --input: 28 15% 74%;
+    --ring: 25 28% 33%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 40 30% 92%;
+    --card: 25 22% 14%;
+    --card-foreground: 40 30% 92%;
+    --popover: 25 22% 14%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 28 35% 55%;
+    --primary-foreground: 25 35% 10%;
+    --secondary: 262 20% 24%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 25 18% 20%;
+    --muted-foreground: 34 15% 70%;
+    --accent: 262 20% 24%;
+    --accent-foreground: 40 30% 92%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 25 15% 26%;
+    --input: 25 15% 26%;
+    --ring: 28 35% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: linear-gradient(
+      180deg,
+      hsl(262 33% 94%) 0%,
+      hsl(0 0% 89%) 45%,
+      hsl(0 0% 92%) 100%
+    );
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .animate-rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade {
+    animation: fade 0.9s ease-out both;
+  }
+  .zoom-in {
+    animation: zoomin 0.25s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomin {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
